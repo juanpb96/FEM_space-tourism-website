@@ -1,8 +1,7 @@
-import type { Decorator, Meta, StoryObj } from "@storybook/react";
+import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
 import { MemoryRouter } from "react-router-dom";
 import { Menu } from "../Menu";
-import { userEvent, within } from "@storybook/testing-library";
-import { expect } from "@storybook/jest";
 
 const withRouter: Decorator = (Story) => (
   <MemoryRouter initialEntries={["/"]}>
@@ -31,10 +30,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const MenuOnTablet: Story = {
-  parameters: {
-    viewport: {
-      defaultViewport: "ipad",
-    },
+  globals: {
+    viewport: { value: "ipad", isRotated: false },
   },
 };
 

@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { useArgs } from "@storybook/preview-api";
-import { userEvent, waitFor, within } from "@storybook/testing-library";
-import { expect } from "@storybook/jest";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useArgs } from "storybook/preview-api";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { MenuMobile } from "../MenuMobile";
 import { withRouter } from "../../../helpers/stories/withRouter";
@@ -23,17 +22,19 @@ const meta = {
     withRouter,
   ],
   tags: ["autodocs"],
+  globals: {
+    viewport: { value: defaultViewport.mobile, isRotated: false },
+  },
   parameters: {
     layout: "fullscreen",
-    viewport: {
-      defaultViewport: defaultViewport.mobile,
-    },
     chromatic: {
       viewports: [chromaticViewport.mobile],
     },
   },
   args: {
     isOpen: false,
+    // Replaced by the render function, which toggles the `isOpen` arg
+    onToggle: fn(),
   },
   render: function Render(args) {
     const [{ isOpen }, updateArgs] = useArgs();

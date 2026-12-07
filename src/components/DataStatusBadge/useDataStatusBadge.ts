@@ -17,7 +17,7 @@ const getDismissDelay = ({ kind, isStale }: BadgeEntry) =>
 export const useDataStatusBadge = ({ status, requestedAt }: PageDataState) => {
   const [badges, dispatch] = useReducer(badgeStackReducer, []);
   const [isPaused, setIsPaused] = useState(false);
-  const previousStatusRef = useRef<PageDataState["status"]>();
+  const previousStatusRef = useRef<PageDataState["status"] | undefined>(undefined);
   const hasWarnedRef = useRef(false);
   const nextIdRef = useRef(0);
 

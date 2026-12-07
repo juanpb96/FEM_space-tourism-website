@@ -170,7 +170,9 @@ export const MenuMobile = ({ isOpen, onToggle }: MenuMobileProps) => {
               <li key={page}>
                 <NavLink
                   to={`/${page}`}
-                  ref={(el) => (interactiveElementsRef.current[index] = el)}
+                  ref={(el) => {
+                    interactiveElementsRef.current[index] = el;
+                  }}
                   onClick={() => onLinkClick(index)}
                 >
                   <span className={styles["counter"]}>0{index}</span>

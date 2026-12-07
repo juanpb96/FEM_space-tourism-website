@@ -29,20 +29,23 @@ export const createTabTransitionVariants = ({
 }: TabTransitionOptions): Variants => {
   const getOffset = (direction: Direction) =>
     axis === "x" ? direction * offset : Math.abs(direction) * offset;
+  // A computed `[axis]` key widens to a string index signature, which
+  // framer-motion 11's stricter `Variant` type rejects
+  const move = (value: number) => (axis === "x" ? { x: value } : { y: value });
 
   return {
     enter: (direction: Direction) => ({
       opacity: 0,
-      [axis]: getOffset(direction),
+      ...move(getOffset(direction)),
     }),
     center: {
       opacity: 1,
-      [axis]: 0,
+      ...move(0),
       transition: { duration: 0.35, ease: "easeOut" },
     },
     exit: (direction: Direction) => ({
       opacity: 0,
-      [axis]: -getOffset(direction),
+      ...move(-getOffset(direction)),
       transition: { duration: 0.2, ease: "easeIn" },
     }),
   };
