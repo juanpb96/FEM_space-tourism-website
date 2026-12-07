@@ -1,0 +1,1 @@
+import{j as o}from"./jsx-runtime-D_zvdyIk.js";const i="_description_qk44o_26",t={description:i},e=({children:s})=>o.jsx("p",{className:t.description,children:s});e.__docgenInfo={description:"",methods:[],displayName:"Description"};export{e as D};

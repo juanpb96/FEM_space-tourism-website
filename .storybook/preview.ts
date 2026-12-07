@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { chromaticViewport } from "../src/components/constants/stories-viewports";
 import "../src/styles/main.scss";
 
 const preview: Preview = {
@@ -19,6 +20,11 @@ const preview: Preview = {
     },
     viewport: {
       options: INITIAL_VIEWPORTS,
+    },
+    // Chromatic snapshots are 1200px wide by default, which renders the tablet
+    // layout. Stories without a viewport show the desktop layout instead
+    chromatic: {
+      viewports: [chromaticViewport.desktop],
     },
   },
   initialGlobals: {

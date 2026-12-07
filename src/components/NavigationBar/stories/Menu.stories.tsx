@@ -29,13 +29,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// TODO: Check if this story belongs to this file or if it should be moved to MenuMobile.stories.tsx
-export const MenuOnMobile: Story = {
-  globals: {
-    viewport: { value: "iphone6", isRotated: false },
-  },
-};
-
 export const MenuOnTablet: Story = {
   globals: {
     viewport: { value: "ipad", isRotated: false },

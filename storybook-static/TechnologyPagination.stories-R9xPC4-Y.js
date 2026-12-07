@@ -1,0 +1,7 @@
+import{j as P}from"./jsx-runtime-D_zvdyIk.js";import{T as d}from"./TechnologyPagination-C4YsY5M8.js";import{m as f,a as S,t as x,b as O,r as G}from"./iframe-yps7osoa.js";import"./preload-helper-Dp1pzeXC.js";const t={images:{portrait:"",landscape:""},description:""},r=[{name:"Launch vehicle",...t},{name:"Spaceport",...t},{name:"Space capsule",...t}],j=()=>{const[u,h]=G.useState(r[1].name),T=y=>h(y);return P.jsx(d,{technologies:r,selectedTechnologyName:u,onClick:T})},_={title:"Technology/Components/TechnologyPagination",component:d,parameters:{layout:"fullscreen"},render:j},e={globals:S,parameters:f},a={globals:O,parameters:x},o={};var s,n,l;e.parameters={...e.parameters,docs:{...(s=e.parameters)==null?void 0:s.docs,source:{originalSource:`{
+  globals: mobileGlobals,
+  parameters: mobileParameters
+}`,...(l=(n=e.parameters)==null?void 0:n.docs)==null?void 0:l.source}}};var c,m,i;a.parameters={...a.parameters,docs:{...(c=a.parameters)==null?void 0:c.docs,source:{originalSource:`{
+  globals: tabletGlobals,
+  parameters: tabletParameters
+}`,...(i=(m=a.parameters)==null?void 0:m.docs)==null?void 0:i.source}}};var p,g,b;o.parameters={...o.parameters,docs:{...(p=o.parameters)==null?void 0:p.docs,source:{originalSource:"{}",...(b=(g=o.parameters)==null?void 0:g.docs)==null?void 0:b.source}}};const k=["TechnologyPaginationOnMobile","TechnologyPaginationOnTablet","Default"];export{o as Default,e as TechnologyPaginationOnMobile,a as TechnologyPaginationOnTablet,k as __namedExportsOrder,_ as default};

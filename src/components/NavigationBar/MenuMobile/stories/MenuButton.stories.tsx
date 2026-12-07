@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import { useArgs } from 'storybook/preview-api';
+
+import { MenuButton } from '../MenuButton';
+import { MotionConfig } from 'framer-motion';
+
+const meta = {
+  title: 'Components/NavigationBar/Mobile/MenuButton',
+  component: MenuButton,
+  parameters: {
+    layout: 'centered'
+  },
+  argTypes: {
+    isOpen: { control: 'boolean' },
+    onToggle: { action: 'onToggle' }
+  },
+  args: {
+    isOpen: false,
+    onToggle: () => {}
+  },
+  tags: ['autodocs'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: /menu/i });
+
+    expect(button).toBeInTheDocument();
+    await userEvent.click(button);
+  }
+} satisfies Meta<typeof MenuButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const MenuButtonMobile: Story = {
+  render: () => {
+    const [{ isOpen }, updateArgs] = useArgs();    
+    const onToggle = () => updateArgs({ isOpen: !isOpen });
+
+    return (
+      <MotionConfig reducedMotion="user">
+        <MenuButton
+          isOpen={isOpen}
+          onToggle={onToggle}
+        />
+      </MotionConfig>
+    );
+  }
+};

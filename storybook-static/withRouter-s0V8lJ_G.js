@@ -1,0 +1,1 @@
+import{j as o}from"./jsx-runtime-D_zvdyIk.js";import{M as i}from"./index-Cwo9Uvd6.js";const r=t=>o.jsx(i,{initialEntries:["/"],children:o.jsx(t,{})});r.__docgenInfo={description:"",methods:[],displayName:"withRouter"};export{r as w};
