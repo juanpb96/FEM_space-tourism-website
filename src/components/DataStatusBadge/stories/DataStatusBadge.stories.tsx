@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, waitFor, within } from "@storybook/testing-library";
-import { expect } from "@storybook/jest";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { DataStatusBadge } from "../DataStatusBadge";
 import { SLOW_REQUEST_THRESHOLD_MS } from "../messages";
