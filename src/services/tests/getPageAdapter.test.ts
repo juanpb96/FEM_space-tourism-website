@@ -1,9 +1,9 @@
-import { CrewMember } from "../../pages/Crew/types";
+import { Crew } from "../types";
 import { getPageAdapter } from "../getPageAdapter";
 
 describe("getPageAdapter", () => {
   it("should return the crew", async () => {
-    const expectedCrew: CrewMember[] = [
+    const expectedCrew: Crew[] = [
       {
         name: "Douglas Hurley",
         images: {
