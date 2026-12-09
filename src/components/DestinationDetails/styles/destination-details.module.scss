@@ -1,6 +1,6 @@
 @use 'src/styles/variables' as v;
-@use 'src/styles/fonts' as fonts;
 @use 'src/styles/mixins/responsive-font' as m;
+@use 'src/styles/mixins/terminology' as t;
 
 .wrapper {
   width: fit-content;
@@ -13,13 +13,7 @@
 }
 
 .wrapper h4 {
-  @include fonts.barlow-condensed;
-  $font-size: 14;
-  $line-height: 17;
-  @include m.responsive-font($font-size, $line-height);
-  color: v.$lilac;
-  font-weight: 400;
-  letter-spacing: 0.1475rem;
+  @include t.terminology;
   margin-bottom: 12px;
 }
 

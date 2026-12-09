@@ -5,7 +5,7 @@ interface DestinationDetailsProps {
   value: string;
 }
 
-// TODO: Move this component within Destination folder - Issue #50
+// TODO: Move this component within Destination folder - Issue #142
 export const DestinationDetails = ({ title, value }: DestinationDetailsProps) => {
   return (
     <section className={styles['wrapper']}>

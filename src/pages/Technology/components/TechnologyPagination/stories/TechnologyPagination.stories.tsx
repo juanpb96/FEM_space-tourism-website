@@ -10,7 +10,7 @@ import {
 import { Technology } from "../../../../../services/types";
 import { useState } from "react";
 
-// TODO: Start - Check if the code needed for the renderFn can be moved to a separate file - Issue #50
+// TODO: Start - Check if the code needed for the renderFn can be moved to a separate file - Issue #142
 const defaultData = {
   images: {
     portrait: "",
@@ -39,7 +39,7 @@ const renderFn = () => {
     />
   );
 };
-// TODO: End - Check if the code needed for the renderFn can be moved to a separate file
+// TODO: End - Check if the code needed for the renderFn can be moved to a separate file - Issue #142
 
 const meta: Meta<typeof TechnologyPagination> = {
   title: "Technology/Components/TechnologyPagination",

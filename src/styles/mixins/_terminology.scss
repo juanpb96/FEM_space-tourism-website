@@ -1,0 +1,20 @@
+@use "../variables" as v;
+@use "../fonts" as fonts;
+@use "./responsive-font" as m;
+
+/**
+ * Mixin: terminology
+ * This mixin applies the typography used by the "terminology" labels
+ * (small, spaced-out uppercase-style captions in lilac).
+ * Spacing (e.g. margin-bottom) and any tablet/desktop overrides are left to the caller.
+ *
+ * Usage:
+ *   @include terminology;
+ */
+@mixin terminology {
+  @include fonts.barlow-condensed;
+  @include m.responsive-font(14, 17);
+  color: v.$lilac;
+  font-weight: 400;
+  letter-spacing: 0.1475rem;
+}

@@ -1,4 +1,4 @@
-// TODO: Remove export and keep it as a scoped variable - Issue #50
+// TODO: Remove export and keep it as a scoped variable - Issue #142
 // - Update stories files to use the params value
 // Keys of INITIAL_VIEWPORTS from "storybook/viewport"
 export const defaultViewport = {

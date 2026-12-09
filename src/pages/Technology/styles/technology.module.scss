@@ -1,7 +1,7 @@
 @use "src/styles/variables" as v;
-@use "src/styles/fonts" as fonts;
 @use "src/styles/mixins/page-background" as bg;
 @use "src/styles/mixins/responsive-font" as m;
+@use "src/styles/mixins/terminology" as t;
 
 $page-name: "technology";
 
@@ -110,15 +110,8 @@ article {
   }
 }
 
-// TODO: Move terminology styles into a separated component and reuse it in destination details - Issue #50
 .terminology {
-  @include fonts.barlow-condensed;
-  $font-size: 14;
-  $line-height: 17;
-  @include m.responsive-font($font-size, $line-height);
-  color: v.$lilac;
-  font-weight: 400;
-  letter-spacing: 0.1475rem;
+  @include t.terminology;
   margin-bottom: 9px; // This value will likely change hence it cannot be a standard
 
   @media screen and (min-width: v.$tablet) {
