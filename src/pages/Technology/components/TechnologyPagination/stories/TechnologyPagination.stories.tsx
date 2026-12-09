@@ -7,7 +7,7 @@ import {
   tabletGlobals,
   tabletParameters,
 } from "../../../../../components/constants/stories-viewports";
-import { Technology } from "../../../types";
+import { Technology } from "../../../../../services/types";
 import { useState } from "react";
 
 // TODO: Start - Check if the code needed for the renderFn can be moved to a separate file - Issue #50
