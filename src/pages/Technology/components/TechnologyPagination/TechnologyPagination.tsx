@@ -1,4 +1,4 @@
-import { Technology } from "../../types";
+import { Technology } from "../../../../services/types";
 import styles from "./styles/technology-pagination.module.scss";
 
 interface TechnologyPaginationProps {
