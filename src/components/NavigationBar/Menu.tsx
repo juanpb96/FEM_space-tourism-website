@@ -1,32 +1,15 @@
 import { motion } from "framer-motion";
-import { NavLink, useLocation } from "react-router-dom";
-import { useLocationBar } from "../../hooks/useLocationBar";
+import { NavLink } from "react-router-dom";
 import styles from "./styles/menu.module.scss";
-import { useEffect } from "react";
-
-const PAGES = ["Home", "Destination", "Crew", "Technology"];
+import { PAGES, useActivePageIndex } from "./pages";
 
 export const Menu = () => {
-  // TODO: Evaluate if this hook is worth keeping after layout animations implementation - Issue #50
-  const { activeMenuOptionIndex, setActiveMenuOptionIndex } = useLocationBar<
-    HTMLOListElement,
-    HTMLLIElement
-  >();
-  const location = useLocation();
+  const [activeMenuOptionIndex, setActiveMenuOptionIndex] =
+    useActivePageIndex();
 
   const onLinkClick = (index: number) => {
     setActiveMenuOptionIndex(index);
   };
-
-  useEffect(() => {
-    const newIndex = PAGES.map((item) => item.toLowerCase()).indexOf(
-      location.pathname.slice(1).toLowerCase()
-    );
-
-    if (newIndex >= 0) {
-      setActiveMenuOptionIndex(newIndex);
-    }
-  }, [location.pathname, setActiveMenuOptionIndex]);
 
   return (
     <nav className={styles["menu"]}>
