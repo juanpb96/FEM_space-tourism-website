@@ -1,23 +1,21 @@
-import { useEffect, useRef, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { optionsVariants } from "./animations/menu.variants";
 import styles from "./styles/menu-mobile.module.scss";
 import { MenuButton } from "./MenuButton";
-
-const PAGES = ["Home", "Destination", "Crew", "Technology"];
+import { PAGES, useActivePageIndex } from "../pages";
 
 interface MenuMobileProps {
   isOpen: boolean;
   onToggle: () => void;
 }
 
-// TODO: Reduce dependency between MenuMobile and Menu - Issue #50
 export const MenuMobile = ({ isOpen, onToggle }: MenuMobileProps) => {
-  const [activeMenuOptionIndex, setActiveMenuOptionIndex] = useState(-1);
+  const [activeMenuOptionIndex, setActiveMenuOptionIndex] =
+    useActivePageIndex();
   const olRef = useRef<HTMLOListElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const location = useLocation();
   const activeElement = document.activeElement as HTMLElement | null;
   const interactiveElementsRef = useRef<
     (HTMLAnchorElement | HTMLButtonElement | null)[]
@@ -65,17 +63,6 @@ export const MenuMobile = ({ isOpen, onToggle }: MenuMobileProps) => {
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    const newIndex = PAGES.map((item) => item.toLowerCase()).indexOf(
-      location.pathname.slice(1).toLowerCase()
-    );
-
-    if (newIndex >= 0) {
-      setActiveMenuOptionIndex(newIndex);
-    }
-  }, [location.pathname, setActiveMenuOptionIndex]);
-
-  // TODO: Refactor this code to use a more declarative approach and commit changes - Issue #50
   useEffect(() => {
     let focusCloseButton = true;
     let focusFirstLink = false;
