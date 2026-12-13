@@ -1,8 +1,8 @@
-import { CrewMember } from "../../pages/Crew/types";
+import { Crew } from "../../services/types";
 import styles from "./styles/crew-pagination.module.scss";
 
 interface CrewPaginationProps {
-  crew: CrewMember[];
+  crew: Crew[];
   currentCrewMemberName: string;
   onClick: (name: string) => void;
 }

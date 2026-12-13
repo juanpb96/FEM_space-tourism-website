@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { CrewPagination } from "../CrewPagination";
-import { CrewMember } from "../../../pages/Crew/types";
+import { Crew } from "../../../services/types";
 import { useState } from "react";
 
 const meta: Meta<typeof CrewPagination> = {
@@ -18,7 +18,7 @@ const defaultData = {
   bio: "",
 };
 
-const crew: CrewMember[] = [
+const crew: Crew[] = [
   { name: "Jenn", ...defaultData },
   { name: "Paul", ...defaultData },
   { name: "Dre", ...defaultData },
