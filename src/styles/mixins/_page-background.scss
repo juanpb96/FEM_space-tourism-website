@@ -21,7 +21,12 @@
   &::before {
     content: '';
     position: fixed;
-    inset: 0 0 auto;
+    // Longhands instead of `inset`: older headless Chromium (< 87), like the one
+    // some screenshot tools use, ignores `inset` and the background ends up 0px wide.
+    // Don't add `inset` back: the CSS minifier would merge these into it
+    top: 0;
+    right: 0;
+    left: 0;
     // Cover the largest viewport, so there is no gap at the bottom when mobile
     // browsers hide their toolbars while scrolling
     height: 100vh;
