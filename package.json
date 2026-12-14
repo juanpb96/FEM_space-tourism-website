@@ -2,7 +2,7 @@
   "homepage": "https://juanpb96.github.io/FEM_space-tourism-website/",
   "name": "fem-space-tourism-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=20"

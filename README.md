@@ -42,9 +42,7 @@ Beyond the challenge, I also added:
 
 ### Links
 
-<!-- TODO: Uncomment and add the link once the project gets posted on FEM
-- [Frontend Mentor Solution](https://www.frontendmentor.io/solutions/...)
--->
+- [Frontend Mentor Solution](https://www.frontendmentor.io/solutions/space-tourism-website-UXTvI41Ydk)
 - [Live Site](https://juanbonilla.me/FEM_space-tourism-website/)
 - [Storybook](https://main--64dab980eb45ff00c1a40167.chromatic.com)
 
