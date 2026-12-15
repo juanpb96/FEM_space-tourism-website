@@ -52,7 +52,11 @@ export const Destination = () => {
         </motion.picture>
       </AnimatePresence>
       <div className={styles["info"]}>
-        <DestinationPagination pages={pages} setActivePage={onTabChange} />
+        <DestinationPagination
+          pages={pages}
+          activePage={name}
+          setActivePage={onTabChange}
+        />
         <div className={styles["spacer"]} />
         <section className={styles["text"]} aria-live="polite">
           <AnimatePresence mode="wait" initial={false} custom={direction}>
