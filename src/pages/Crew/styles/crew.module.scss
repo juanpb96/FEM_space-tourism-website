@@ -30,7 +30,7 @@ $tablet-only: "screen and (min-width: #{v.$tablet}) and (width < #{v.$desktop})"
   }
 }
 
-.wrapper h2 {
+.wrapper h1 {
   @include l.page-title;
 }
 

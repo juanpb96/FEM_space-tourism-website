@@ -11,8 +11,10 @@ export const ErrorPage = () => {
   return (
     <main className={styles["wrapper"]}>
       <section className={styles["introduction"]}>
-        <Heading variant="small" text="LOST IN SPACE?" />
-        <Heading text="404" variant="large" />
+        <h1 className={styles["title"]}>
+          <Heading as="span" variant="small" text="LOST IN SPACE?" />{" "}
+          <Heading as="span" text="404" variant="large" />
+        </h1>
         <Description>
           Houston, we have a missing page! It appears to be currently out of
           reach. We're working to restore contact, don't panic! You can return

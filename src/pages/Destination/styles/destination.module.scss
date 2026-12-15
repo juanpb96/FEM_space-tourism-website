@@ -27,7 +27,7 @@ $page-name: "destination";
   }
 }
 
-.wrapper h2 {
+.wrapper h1 {
   @include l.page-title;
 }
 
@@ -84,7 +84,7 @@ $page-name: "destination";
   }
 }
 
-.wrapper h3 {
+.wrapper h2 {
   @media screen and (min-width: v.$tablet) {
     margin-bottom: 8px;
   }

@@ -5,12 +5,17 @@ type Variant = 'small' | 'medium' | 'large';
 interface HeadingProps {
   text: string;
   variant: Variant;
+  /**
+   * Element to render: a section heading (`h2`) by default, or a `span` when
+   * it is part of a bigger heading (e.g. the Home title)
+   */
+  as?: 'h2' | 'span';
 }
 
-export const Heading = ({text, variant}: HeadingProps) => {
+export const Heading = ({text, variant, as: Tag = 'h2'}: HeadingProps) => {
   return (
-    <h3 className={`${styles['heading']} ${styles[`heading--${variant}`]}`}>
+    <Tag className={`${styles['heading']} ${styles[`heading--${variant}`]}`}>
       {text}
-    </h3>
+    </Tag>
   );
 };

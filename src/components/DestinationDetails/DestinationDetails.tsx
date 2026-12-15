@@ -9,7 +9,7 @@ interface DestinationDetailsProps {
 export const DestinationDetails = ({ title, value }: DestinationDetailsProps) => {
   return (
     <section className={styles['wrapper']}>
-      <h4>{title}</h4>
+      <h3>{title}</h3>
       <p>{value}</p>
     </section>
   );

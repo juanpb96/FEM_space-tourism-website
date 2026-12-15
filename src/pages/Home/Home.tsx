@@ -8,8 +8,11 @@ export const Home = () => {
   return (
     <main className={styles["wrapper"]}>
       <section className={styles["introduction"]}>
-        <Subtitle title="So, you want to travel to" />
-        <Heading text="Space" variant="large" />
+        {/* Both texts form the page title: "So, you want to travel to Space" */}
+        <h1 className={styles["title"]}>
+          <Subtitle as="span" title="So, you want to travel to" />{" "}
+          <Heading as="span" text="Space" variant="large" />
+        </h1>
         <Description>
           Let’s face it; if you want to go to space, you might as well genuinely
           go to outer space and not hover kind of on the edge of it. Well sit
