@@ -26,7 +26,7 @@ export const Technology = () => {
     onPaginationClick
   );
 
-  // TODO: Add a loading screen instead of returning nothing - Issue #88
+  // TODO: Add a loading screen instead of returning nothing - Issue #151
   if (!currentTechnology) {
     return <></>;
   }
@@ -37,7 +37,6 @@ export const Technology = () => {
 
       <div className={styles["content"]}>
         {/* `mode="wait"` lets the current technology leave before the next one enters */}
-        {/* TODO: Add avif fallback for portrait images - Issue #88 */}
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.picture
             key={currentTechnology.name}
@@ -51,10 +50,6 @@ export const Technology = () => {
               media="(min-width: 81.25rem)"
               srcSet={currentTechnology.images.portrait}
             />
-            {/* <source
-              srcSet="./assets/technology/image-launch-vehicle-landscape.avif"
-              type="image/avif"
-            /> */}
             <img
               className={styles["photo"]}
               src={currentTechnology.images.landscape}

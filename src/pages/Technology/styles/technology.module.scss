@@ -1,56 +1,45 @@
 @use "src/styles/variables" as v;
-@use "src/styles/mixins/page-background" as bg;
+@use "src/styles/mixins/page-layout" as l;
 @use "src/styles/mixins/responsive-font" as m;
 @use "src/styles/mixins/terminology" as t;
 
 $page-name: "technology";
+// On desktop the content is aligned to the right edge, so the image touches
+// it (as in the design). From this width the empty space on the left is too
+// wide, so the content is centered. It is not a layout breakpoint like the
+// ones in src/styles/_variables.scss
+$centered-from: 100rem;
 
 .wrapper {
-  padding: 24px;
   text-align: center;
   // The image slides horizontally when changing technology; clip it so it
   // never adds horizontal scroll (`clip` doesn't create a scroll container)
   overflow-x: clip;
 
-  @include bg.page-background($page-name);
+  @include l.page-layout($page-name);
 
   &::before {
     opacity: 0.25;
   }
 
   @media screen and (min-width: v.$tablet) {
-    padding-inline: 0;
-    padding-block: 40px;
-
-    & h2 {
-      text-align: left;
-    }
+    padding-bottom: 40px;
   }
 
   @media screen and (min-width: v.$desktop) {
-    padding-block: 76px 101px;
-    padding-inline: 0;
+    padding-bottom: 101px;
     margin-inline: auto 0;
     max-width: 1275px;
     text-align: left;
   }
 
-  // TODO: Adjust once breakpoints get updated - Issue #59
-  @media screen and (min-width: 100rem) {
+  @media screen and (min-width: $centered-from) {
     margin-inline: auto;
   }
 }
 
 .wrapper h2 {
-  @media screen and (min-width: v.$tablet) {
-    text-align: left;
-    margin-left: 40px;
-  }
-
-  @media screen and (min-width: v.$desktop) {
-    flex-basis: 100%;
-    margin: 0;
-  }
+  @include l.page-title;
 }
 
 .content {

@@ -27,6 +27,7 @@ export const Destination = () => {
     onPaginationClick
   );
 
+  // TODO: Add a loading screen instead of returning nothing - Issue #151
   if (!currentDestination) {
     return;
   }

@@ -23,7 +23,7 @@ export const Crew = () => {
   const { direction: motionDirection, onTabChange: onCrewMemberClick } =
     useTabDirection(crew, currentCrewMember?.name, onPaginationClick);
 
-  // TODO: Consider adding a loading screen instead of returning nothing
+  // TODO: Add a loading screen instead of returning nothing - Issue #151
   if (!currentCrewMember) {
     return <></>;
   }
