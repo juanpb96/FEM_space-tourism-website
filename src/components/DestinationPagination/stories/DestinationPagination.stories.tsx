@@ -9,7 +9,8 @@ const meta: Meta<typeof DestinationPagination> = {
   component: DestinationPagination,
   args: {
     pages: ["Moon", "Mars", "Europa", "Titan"],
-    activePage: "Moon",
+    // Not the first page, so the active state can only come from the props
+    activePage: "Mars",
     setActivePage: fn(),
   },
   // The parent owns the active page (see the Destination page)
@@ -34,15 +35,15 @@ const meta: Meta<typeof DestinationPagination> = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const moon = canvas.getByRole("button", { name: /moon/i });
+    const mars = canvas.getByRole("button", { name: /mars/i });
     const europa = canvas.getByRole("button", { name: /europa/i });
 
-    await expect(moon).toHaveAttribute("aria-pressed", "true");
+    await expect(mars).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(europa);
 
     await expect(args.setActivePage).toHaveBeenCalledWith("Europa");
     await expect(europa).toHaveAttribute("aria-pressed", "true");
-    await expect(moon).toHaveAttribute("aria-pressed", "false");
+    await expect(mars).toHaveAttribute("aria-pressed", "false");
   },
 };
 
@@ -50,18 +51,3 @@ export default meta;
 type Story = StoryObj<typeof DestinationPagination>;
 
 export const Default: Story = {};
-
-// The active state comes from the props, e.g. when the page starts on another
-// destination
-export const WithActivePage: Story = {
-  args: {
-    activePage: "Titan",
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await expect(
-      canvas.getByRole("button", { name: /titan/i })
-    ).toHaveAttribute("aria-pressed", "true");
-  },
-};
