@@ -26,8 +26,8 @@ export const Numbered: Story = {
   },
 };
 
-// Home. Both lines are a single heading
-export const Intro: Story = {
+// `intro` variant (Home). The lead and the title are a single heading
+export const WithLead: Story = {
   args: {
     variant: "intro",
     lead: "So, you want to travel to",
@@ -45,8 +45,8 @@ export const Intro: Story = {
   },
 };
 
-// Error page, with the lead in the heading style
-export const IntroWithHeadingLead: Story = {
+// `intro` variant with the lead in the `heading` style (error page)
+export const WithLeadStyle: Story = {
   args: {
     variant: "intro",
     lead: "Lost in space?",
