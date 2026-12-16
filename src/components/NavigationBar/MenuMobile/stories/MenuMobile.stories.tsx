@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useEffect, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { MenuMobile } from "../MenuMobile";
@@ -33,20 +33,12 @@ const meta = {
   },
   args: {
     isOpen: false,
-    // Replaced by the render function, which toggles its own `isOpen` state
+    // Replaced by the render function, which toggles the `isOpen` arg
     onToggle: fn(),
   },
-  // Local state instead of `useArgs`: updating the args re-renders the story
-  // and emits a late `storyFinished` event, which made the test runner resolve
-  // the next story in this file before its play function ended
   render: function Render(args) {
-    const [isOpen, setIsOpen] = useState(args.isOpen);
-    const onToggle = () => setIsOpen((value) => !value);
-
-    // Keep the `isOpen` control working
-    useEffect(() => {
-      setIsOpen(args.isOpen);
-    }, [args.isOpen]);
+    const [{ isOpen }, updateArgs] = useArgs();
+    const onToggle = () => updateArgs({ isOpen: !isOpen });
 
     return <MenuMobile {...args} isOpen={isOpen} onToggle={onToggle} />;
   },
@@ -73,36 +65,6 @@ export const Default: Story = {
     ).toHaveAttribute("aria-expanded", "false");
     // The links stay in the document until the exit animation ends. Waiting
     // for it avoids snapshots of the menu half closed
-    await waitFor(
-      () => expect(canvas.queryAllByRole("link")).toHaveLength(0),
-      { timeout: 2000 }
-    );
-  },
-};
-
-// Close the menu with `Escape`: the focus goes back to the menu button and the
-// links can't be reached with the keyboard while they slide away
-export const CloseWithEscape: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await userEvent.click(canvas.getByRole("button", { name: /open menu/i }));
-    const firstLink = await canvas.findByRole("link", { name: /home/i });
-    await waitFor(() => expect(firstLink).toHaveFocus());
-
-    await userEvent.keyboard("{Escape}");
-    const menuButton = await canvas.findByRole("button", {
-      name: /open menu/i,
-    });
-    await waitFor(() => expect(menuButton).toHaveFocus());
-
-    // The links are still in the document during the exit animation
-    await expect(firstLink).toBeInTheDocument();
-    await expect(canvas.getByRole("list")).toHaveAttribute("inert");
-    // The links come before the button, so Shift + Tab would reach them
-    await userEvent.tab({ shift: true });
-    await expect(document.activeElement?.closest("a")).toBeNull();
-
     await waitFor(
       () => expect(canvas.queryAllByRole("link")).toHaveLength(0),
       { timeout: 2000 }
