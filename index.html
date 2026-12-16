@@ -39,7 +39,7 @@
       // the page has been rendered. Only Home: it is the landing page and its
       // background is the most noticeable one.
       // Keep in sync with src/styles/mixins/_page-background.scss
-      (function (l, d) {
+      (function (l) {
         // e.g. ["FEM_space-tourism-website", "home"]
         const segments = l.pathname.split("/").filter(Boolean);
         const page = segments[1] || "home";
@@ -50,14 +50,14 @@
           ["desktop", "(min-width: 1300px)"],
         ];
         breakpoints.forEach(function (breakpoint) {
-          const link = d.createElement("link");
-          link.rel = "preload";
-          link.as = "image";
-          link.media = breakpoint[1];
-          link.href = "./assets/home/background-home-" + breakpoint[0] + ".jpg";
-          d.head.appendChild(link);
+          if (!window.matchMedia(breakpoint[1]).matches) return;
+          // Unlike <link rel="preload">, an image delays the window `load`
+          // event until it has loaded, so screenshot tools that capture on
+          // `load` (e.g. Frontend Mentor's) include the background
+          new Image().src =
+            "./assets/home/background-home-" + breakpoint[0] + ".jpg";
         });
-      })(window.location, document);
+      })(window.location);
     </script>
 
     <style>
