@@ -27,10 +27,6 @@ $page-name: "destination";
   }
 }
 
-.wrapper h1 {
-  @include l.page-title;
-}
-
 .wrapper img {
   width: 170px;
   aspect-ratio: 1 / 1;

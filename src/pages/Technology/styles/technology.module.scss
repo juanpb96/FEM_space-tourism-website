@@ -38,10 +38,6 @@ $centered-from: 100rem;
   }
 }
 
-.wrapper h1 {
-  @include l.page-title;
-}
-
 .content {
   @media screen and (min-width: v.$desktop) {
     display: flex;

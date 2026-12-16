@@ -4,8 +4,10 @@
 /**
  * Mixin: page-layout
  * Shared layout of the pages with a numbered title (Destination, Crew and
- * Technology): spacing, centered content and the page background. Each page
- * adds its own bottom padding and layout on top of it.
+ * Technology): spacing, centered content, the page background and the position
+ * of the title (`PageTitle` with a number), aligned to the start of the content
+ * on tablet and on its own row on desktop. Each page adds its own bottom
+ * padding and layout on top of it.
  *
  * @param {string} $page-name - The name of the page, used for its background (see page-background).
  *
@@ -28,27 +30,17 @@
     max-width: 1110px;
     padding-top: 76px;
   }
-}
 
-/**
- * Mixin: page-title
- * Position of the numbered page title (`PageTitle` with a number): aligned to
- * the start of the content on tablet, and on its own row on desktop.
- *
- * Usage:
- *   .wrapper h1 {
- *     @include page-title;
- *   }
- */
-@mixin page-title {
-  @media screen and (min-width: v.$tablet) {
-    align-self: flex-start;
-    text-align: left;
-    margin-left: 40px;
-  }
+  h1 {
+    @media screen and (min-width: v.$tablet) {
+      align-self: flex-start;
+      text-align: left;
+      margin-left: 40px;
+    }
 
-  @media screen and (min-width: v.$desktop) {
-    flex-basis: 100%;
-    margin: 0;
+    @media screen and (min-width: v.$desktop) {
+      flex-basis: 100%;
+      margin: 0;
+    }
   }
 }
