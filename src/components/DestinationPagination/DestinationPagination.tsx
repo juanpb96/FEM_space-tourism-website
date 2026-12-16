@@ -1,26 +1,26 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./styles/destination-pagination.module.scss";
 
 interface DestinationPaginationProps {
   pages: string[];
+  /** The selected page, owned by the parent */
+  activePage: string;
   setActivePage: (page: string) => void;
 }
 
 export const DestinationPagination = ({
   pages,
+  activePage,
   setActivePage,
 }: DestinationPaginationProps) => {
-  const [activePageIndex, setActivePageIndex] = useState(0);
-
   return (
     <div
       role="group"
       aria-label="Choose your destination"
       className={styles["pagination"]}
     >
-      {pages.map((page, index) => {
-        const isActive = activePageIndex === index;
+      {pages.map((page) => {
+        const isActive = activePage === page;
         const activeClass = isActive ? styles["active"] : "";
         const buttonClass = `${styles["destination"]} ${activeClass}`;
 
@@ -29,10 +29,7 @@ export const DestinationPagination = ({
             type="button"
             className={buttonClass}
             key={page}
-            onClick={() => {
-              setActivePageIndex(index);
-              setActivePage(page);
-            }}
+            onClick={() => setActivePage(page)}
             aria-pressed={isActive}
           >
             {page}

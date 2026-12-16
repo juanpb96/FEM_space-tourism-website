@@ -6,9 +6,12 @@ import { getPageAdapter } from "./getPageAdapter";
  * Status of the request that replaces the fallback data (data.json) with the
  * data from the API:
  * - `idle`: no request has been made yet (the fallback data is displayed)
- * - `loading`: waiting for the API (the fallback data is displayed)
+ * - `loading`: waiting for the API (the current data is displayed)
  * - `success`: the API data is displayed
- * - `error`: the request failed (the fallback data is displayed)
+ * - `error`: the request failed (the current data is displayed)
+ *
+ * The current data is the fallback data, or the last API data when a page is
+ * revalidated
  */
 export type PageDataStatus = "idle" | "loading" | "success" | "error";
 
@@ -18,18 +21,23 @@ export interface PageDataState {
   requestedAt?: number;
 }
 
+// Fallback data, displayed until the API data replaces it
+const fallbackData: SpaceTourismData = jsonData;
+
+/** Time the API data of a page is considered fresh */
+export const REVALIDATION_INTERVAL = 15 * 60 * 1000; // 15 minutes
+
 export class DataCache {
   private static readonly instance: DataCache = new DataCache();
   private readonly cache: Map<Pages, SpaceTourismData[Pages]> = new Map();
   private readonly pageDataUpdates: Map<Pages, PageDataState> = new Map();
-  private readonly revalidationInterval: number = 15 * 60 * 1000; // 15 minutes
-  private lastUpdate: number | undefined = undefined;
+  /** Time (ms) each page was last loaded from the API */
+  private readonly loadedAt: Map<Pages, number> = new Map();
   private listeners: (() => void)[] = [];
 
   private constructor() {
     this.initializeCacheFromJSON();
-    this.clearPageDataUpdates();
-    this.startRevalidation();
+    this.initializePageDataUpdates();
   }
 
   public static getInstance(): DataCache {
@@ -37,50 +45,42 @@ export class DataCache {
   }
 
   private initializeCacheFromJSON(): void {
-    for (const [key, value] of Object.entries(jsonData)) {
+    for (const [key, value] of Object.entries(fallbackData)) {
       this.cache.set(key as Pages, value);
     }
   }
 
-  private clearPageDataUpdates(): void {
-    for (const key of Object.keys(jsonData)) {
+  private initializePageDataUpdates(): void {
+    for (const key of Object.keys(fallbackData)) {
       this.pageDataUpdates.set(key as Pages, { status: "idle" });
     }
   }
 
-  private isPageDataUpdated(name: Pages): boolean {
+  /**
+   * A request is not needed while another one is in flight, or when the API
+   * data was loaded less than `REVALIDATION_INTERVAL` ago. Otherwise (never
+   * loaded, failed or stale data), the page is requested again
+   */
+  private shouldRequestPageData(name: Pages): boolean {
     const { status } = this.getPageDataState(name);
 
-    return status === "loading" || status === "success";
-  }
+    if (status === "loading") {
+      return false;
+    }
 
-  private startRevalidation(): void {
-    setInterval(() => {
-      const now = new Date().getTime();
-      if (
-        this.lastUpdate &&
-        now - this.lastUpdate > this.revalidationInterval
-      ) {
-        this.clearPageDataUpdates();
-      }
-    }, 5 * 60 * 1000); // 5 minutes
+    const loadedAt = this.loadedAt.get(name);
+
+    return (
+      status !== "success" ||
+      loadedAt === undefined ||
+      Date.now() - loadedAt >= REVALIDATION_INTERVAL
+    );
   }
 
   public getPageData<T extends Pages>(name: T): SpaceTourismData[T] {
-    try {
-      const pageData = this.cache.get(name);
-
-      if (pageData === undefined) {
-        throw new Error("Page data not found for " + name);
-      }
-
-      return pageData as SpaceTourismData[T];
-    } catch (error) {
-      if (error instanceof Error) {
-        console.log(error.message);
-      }
-      return [];
-    }
+    // The cache is initialized with the fallback data of every page, and only
+    // non-empty API data replaces it (see `updatePageDataFromApi`)
+    return (this.cache.get(name) ?? fallbackData[name]) as SpaceTourismData[T];
   }
 
   public getPageDataState(name: Pages): PageDataState {
@@ -90,7 +90,7 @@ export class DataCache {
   public async updatePageDataFromApi<T extends Pages>(
     name: Pages
   ): Promise<void> {
-    if (this.isPageDataUpdated(name)) {
+    if (!this.shouldRequestPageData(name)) {
       return;
     }
 
@@ -104,16 +104,21 @@ export class DataCache {
       const getPageData = getPageAdapter<SpaceTourismData[T]>(name);
       const data: SpaceTourismData[T] = await getPageData();
 
+      // Keep the fallback data instead of displaying an empty page
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error(`The API returned no data for ${name}`);
+      }
+
       this.cache.set(name, data);
+      this.loadedAt.set(name, Date.now());
       this.pageDataUpdates.set(name, { status: "success" });
-      this.lastUpdate = new Date().getTime();
       this.notifyListeners();
     } catch (error) {
       if (error instanceof Error) {
         console.error(error.message);
       }
 
-      // The fallback data stays in the cache. A new call (e.g. the user
+      // The current data stays in the cache. A new call (e.g. the user
       // visiting the page again) will retry the request
       this.pageDataUpdates.set(name, { status: "error" });
       this.notifyListeners();
