@@ -1,10 +1,24 @@
 import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useIsPresent,
+  type HTMLMotionProps,
+} from "framer-motion";
 import { optionsVariants } from "./animations/menu.variants";
 import styles from "./styles/menu-mobile.module.scss";
 import { MenuButton } from "./MenuButton";
 import { PAGES, useActivePageIndex } from "../pages";
+
+// While `AnimatePresence` plays the exit animation, the exiting element keeps
+// the props of its last render (with the menu open). `useIsPresent` tells when
+// it is leaving, so its links stop being focusable while they slide away
+const MenuOptions = (props: HTMLMotionProps<"ol">) => {
+  const isPresent = useIsPresent();
+
+  return <motion.ol {...props} inert={!isPresent} />;
+};
 
 interface MenuMobileProps {
   isOpen: boolean;
@@ -146,7 +160,7 @@ export const MenuMobile = ({ isOpen, onToggle }: MenuMobileProps) => {
       )}
       <AnimatePresence>
         {isOpen && (
-          <motion.ol
+          <MenuOptions
             ref={olRef}
             initial="closed"
             animate="open"
@@ -170,7 +184,7 @@ export const MenuMobile = ({ isOpen, onToggle }: MenuMobileProps) => {
                 )}
               </li>
             ))}
-          </motion.ol>
+          </MenuOptions>
         )}
       </AnimatePresence>
 
