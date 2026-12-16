@@ -1,6 +1,6 @@
 @use "src/styles/variables" as v;
 @use "src/styles/fonts" as fonts;
-@use "src/styles/mixins/page-background" as m;
+@use "src/styles/mixins/page-layout" as l;
 
 $page-name: "crew";
 // Height of the <Header /> on tablet, used to make the page fill the remaining
@@ -10,20 +10,12 @@ $header-height-tablet: 6rem;
 $tablet-only: "screen and (min-width: #{v.$tablet}) and (width < #{v.$desktop})";
 
 .wrapper {
-  padding: 24px;
   text-align: center;
 
-  @include m.page-background($page-name);
+  @include l.page-layout($page-name);
 
   &::before {
     opacity: 0.25;
-  }
-
-  // TODO: Centralize this code for the 3 pages - Issue #73
-  @media screen and (min-width: v.$tablet) {
-    padding: 0;
-    padding-top: 40px;
-    margin-inline: auto;
   }
 
   @media #{$tablet-only} {
@@ -34,23 +26,12 @@ $tablet-only: "screen and (min-width: #{v.$tablet}) and (width < #{v.$desktop})"
   }
 
   @media screen and (min-width: v.$desktop) {
-    max-width: 1110px;
-    padding-top: 76px;
     text-align: left;
   }
 }
 
-// TODO: Centralize this code for the 3 pages - Issue #73
 .wrapper h2 {
-  @media screen and (min-width: v.$tablet) {
-    text-align: left;
-    margin-left: 40px;
-  }
-
-  @media screen and (min-width: v.$desktop) {
-    flex-basis: 100%;
-    margin: 0;
-  }
+  @include l.page-title;
 }
 
 .wrapper article {
