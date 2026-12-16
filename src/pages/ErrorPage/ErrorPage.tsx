@@ -1,6 +1,6 @@
 import { Description } from "../../components/Description/Description";
 import { Button } from "../../components/Button/Button";
-import { Heading } from "../../components/Heading/Heading";
+import { PageTitle } from "../../components/PageTitle/PageTitle";
 import styles from "./styles/error-page.module.scss";
 import { useScreenType } from "../../hooks/useScreenType";
 
@@ -11,10 +11,9 @@ export const ErrorPage = () => {
   return (
     <main className={styles["wrapper"]}>
       <section className={styles["introduction"]}>
-        <h1 className={styles["title"]}>
-          <Heading as="span" variant="small" text="LOST IN SPACE?" />{" "}
-          <Heading as="span" text="404" variant="large" />
-        </h1>
+        <PageTitle variant="intro" lead="Lost in space?" leadStyle="heading">
+          404
+        </PageTitle>
         <Description>
           Houston, we have a missing page! It appears to be currently out of
           reach. We're working to restore contact, don't panic! You can return

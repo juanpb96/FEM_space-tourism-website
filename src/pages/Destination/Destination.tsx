@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Description } from "../../components/Description/Description";
 import { DestinationDetails } from "../../components/DestinationDetails/DestinationDetails";
-import { Heading } from "../../components/Heading/Heading";
+import { SectionTitle } from "../../components/SectionTitle/SectionTitle";
 import { DestinationPagination } from "../../components/DestinationPagination/DestinationPagination";
-import { Subtitle } from "../../components/Subtitle/Subtitle";
+import { PageTitle } from "../../components/PageTitle/PageTitle";
 import { usePageData } from "../../hooks/usePageData";
 import { DataStatusBadge } from "../../components/DataStatusBadge/DataStatusBadge";
 import { useTabDirection } from "../../hooks/useTabDirection";
@@ -37,7 +37,7 @@ export const Destination = () => {
 
   return (
     <main className={styles["wrapper"]}>
-      <Subtitle prefix="01" title="Pick your destination" />
+      <PageTitle number="01">Pick your destination</PageTitle>
       {/* `mode="wait"` lets the current destination leave before the next one enters */}
       <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.picture
@@ -70,7 +70,7 @@ export const Destination = () => {
               animate="center"
               exit="exit"
             >
-              <Heading text={name} variant="medium" />
+              <SectionTitle size="medium">{name}</SectionTitle>
               <div className={styles["description-wrapper"]}>
                 <Description>{description}</Description>
                 <div className={styles["details"]}>

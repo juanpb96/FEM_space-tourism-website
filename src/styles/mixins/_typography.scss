@@ -1,0 +1,87 @@
+@use "../variables" as v;
+@use "../fonts" as fonts;
+@use "./responsive-font" as m;
+
+/**
+ * Typography shared by the titles, so a component can use a text style
+ * without rendering another component (and its element).
+ * Color and spacing are left to the caller.
+ *
+ * Usage:
+ *   @include heading-large;
+ *   @include subheading;
+ */
+
+// Caps the font size relative to the viewport width, so long words (e.g.
+// "SPACE" or "EUROPA") don't overflow the screen on small viewports or when
+// zooming at 200%. It has no effect with the design sizes at 375px or wider.
+@mixin max-viewport-font-size($font-size, $max-vw) {
+  font-size: min(calc($font-size / 16 * 1rem), $max-vw);
+}
+
+@mixin heading {
+  @include fonts.bellefair;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+@mixin heading-small {
+  @include heading;
+  @include m.responsive-font(24, 28);
+
+  @media screen and (min-width: v.$tablet) {
+    @include m.responsive-font(40, 46);
+  }
+
+  @media screen and (min-width: v.$desktop) {
+    @include m.responsive-font(56, 64);
+  }
+}
+
+@mixin heading-medium {
+  @include heading;
+  @include m.responsive-font(56, 64);
+  @include max-viewport-font-size(56, 15vw);
+
+  @media screen and (min-width: v.$tablet) {
+    @include m.responsive-font(80, 92);
+    @include max-viewport-font-size(80, 15vw);
+  }
+
+  @media screen and (min-width: v.$desktop) {
+    @include m.responsive-font(100, 115);
+    @include max-viewport-font-size(100, 15vw);
+  }
+}
+
+@mixin heading-large {
+  @include heading;
+  @include m.responsive-font(80, 100);
+  @include max-viewport-font-size(80, 27vw);
+
+  @media screen and (min-width: v.$tablet) {
+    @include m.responsive-font(150, 150);
+    @include max-viewport-font-size(150, 27vw);
+  }
+
+  @media screen and (min-width: v.$desktop) {
+    @include m.responsive-font(150, 172);
+    @include max-viewport-font-size(150, 27vw);
+  }
+}
+
+@mixin subheading {
+  @include fonts.barlow-condensed;
+  @include m.responsive-font(16, 19);
+  font-weight: 400;
+  letter-spacing: 0.1688em;
+  text-transform: uppercase;
+
+  @media screen and (min-width: v.$tablet) {
+    @include m.responsive-font(20, 24);
+  }
+
+  @media screen and (min-width: v.$desktop) {
+    @include m.responsive-font(28, 34);
+  }
+}
