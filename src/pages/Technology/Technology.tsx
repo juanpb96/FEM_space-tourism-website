@@ -31,6 +31,8 @@ export const Technology = () => {
     return <></>;
   }
 
+  const { portrait, landscape } = currentTechnology.images;
+
   return (
     <main className={styles["wrapper"]}>
       <PageTitle number="03">Space Launch 101</PageTitle>
@@ -46,13 +48,19 @@ export const Technology = () => {
             animate="center"
             exit="exit"
           >
+            {/* The browser picks the first matching source, so each orientation
+                lists `avif` before its `jpg`. The `img` is the fallback for
+                browsers without `avif` support */}
             <source
               media="(min-width: 81.25rem)"
-              srcSet={currentTechnology.images.portrait}
+              srcSet={portrait.avif}
+              type="image/avif"
             />
+            <source media="(min-width: 81.25rem)" srcSet={portrait.jpg} />
+            <source srcSet={landscape.avif} type="image/avif" />
             <img
               className={styles["photo"]}
-              src={currentTechnology.images.landscape}
+              src={landscape.jpg}
               alt=""
             />
           </motion.picture>

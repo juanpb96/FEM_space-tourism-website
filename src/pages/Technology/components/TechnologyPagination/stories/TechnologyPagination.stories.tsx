@@ -13,8 +13,8 @@ import { useState } from "react";
 // TODO: Start - Check if the code needed for the renderFn can be moved to a separate file - Issue #142
 const defaultData = {
   images: {
-    portrait: "",
-    landscape: "",
+    portrait: { avif: "", jpg: "" },
+    landscape: { avif: "", jpg: "" },
   },
   description: "",
 };

@@ -11,7 +11,10 @@ const mockedGetPageAdapter = getPageAdapter as jest.MockedFunction<
 const apiData: Technology[] = [
   {
     name: "Launch vehicle",
-    images: { portrait: "portrait.jpg", landscape: "landscape.jpg" },
+    images: {
+      portrait: { avif: "portrait.avif", jpg: "portrait.jpg" },
+      landscape: { avif: "landscape.avif", jpg: "landscape.jpg" },
+    },
     description: "From the API",
   },
 ];

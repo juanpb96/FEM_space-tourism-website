@@ -33,6 +33,11 @@ export interface Technology {
 }
 
 export interface ImageOrientation {
-  portrait: string;
-  landscape: string;
+  portrait: PhotoFormat;
+  landscape: PhotoFormat;
+}
+
+export interface PhotoFormat {
+  avif: string;
+  jpg: string;
 }
