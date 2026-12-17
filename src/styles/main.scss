@@ -7,3 +7,9 @@ body {
   color: variables.$white;
   background-color: variables.$charcoal;
 }
+
+// The page title receives the focus after a route change (see
+// useRouteChangeFocus). It isn't interactive, so it doesn't need a focus ring
+main [tabindex="-1"]:focus {
+  outline: none;
+}

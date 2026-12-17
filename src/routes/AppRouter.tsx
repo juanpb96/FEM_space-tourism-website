@@ -1,44 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { SpaceTourismWebsite } from "../SpaceTourismWebsite";
-import { Home } from "../pages/Home";
-import { Destination } from "../pages/Destination";
-import { Crew } from "../pages/Crew";
-import { Technology } from "../pages/Technology";
-import { ErrorPage } from "../pages/ErrorPage";
-
-const routes = [
-  {
-    path: "/",
-    element: <SpaceTourismWebsite />,
-    children: [
-      {
-        path: "home",
-        handle: { title: "Home" },
-        element: <Home />,
-      },
-      {
-        path: "destination",
-        handle: { title: "Destination" },
-        element: <Destination />,
-      },
-      {
-        path: "crew",
-        handle: { title: "Crew" },
-        element: <Crew />,
-      },
-      {
-        path: "technology",
-        handle: { title: "Technology" },
-        element: <Technology />,
-      },
-      {
-        path: "*",
-        handle: { title: "Page not found" },
-        element: <ErrorPage />,
-      },
-    ],
-  },
-];
+import { routes } from "./routes";
 
 const router = createBrowserRouter(routes, {
   basename: "/FEM_space-tourism-website/",

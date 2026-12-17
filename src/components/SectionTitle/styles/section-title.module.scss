@@ -1,0 +1,12 @@
+@use "src/styles/variables" as v;
+@use "src/styles/mixins/typography" as t;
+
+.section-title--small {
+  @include t.heading-small;
+  color: v.$white;
+}
+
+.section-title--medium {
+  @include t.heading-medium;
+  color: v.$white;
+}

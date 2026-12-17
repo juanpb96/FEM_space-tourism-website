@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Description } from "../../components/Description/Description";
-import { Heading } from "../../components/Heading/Heading";
-import { Subtitle } from "../../components/Subtitle/Subtitle";
+import { SectionTitle } from "../../components/SectionTitle/SectionTitle";
+import { PageTitle } from "../../components/PageTitle/PageTitle";
 import { usePageData } from "../../hooks/usePageData";
 import { DataStatusBadge } from "../../components/DataStatusBadge/DataStatusBadge";
 import { useTabDirection } from "../../hooks/useTabDirection";
@@ -33,7 +33,7 @@ export const Technology = () => {
 
   return (
     <main className={styles["wrapper"]}>
-      <Subtitle prefix="03" title="Space Launch 101" />
+      <PageTitle number="03">Space Launch 101</PageTitle>
 
       <div className={styles["content"]}>
         {/* `mode="wait"` lets the current technology leave before the next one enters */}
@@ -79,7 +79,7 @@ export const Technology = () => {
               >
                 <p className={styles["terminology"]}>THE TERMINOLOGY…</p>
 
-                <Heading variant="small" text={currentTechnology.name} />
+                <SectionTitle size="small">{currentTechnology.name}</SectionTitle>
 
                 <div className={styles["description-wrapper"]}>
                   <Description>{currentTechnology.description}</Description>

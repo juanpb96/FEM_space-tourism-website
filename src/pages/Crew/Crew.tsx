@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CrewPagination } from "../../components/CrewPagination/CrewPagination";
 import { Description } from "../../components/Description/Description";
-import { Heading } from "../../components/Heading/Heading";
-import { Subtitle } from "../../components/Subtitle/Subtitle";
+import { SectionTitle } from "../../components/SectionTitle/SectionTitle";
+import { PageTitle } from "../../components/PageTitle/PageTitle";
 import { usePageData } from "../../hooks/usePageData";
 import { DataStatusBadge } from "../../components/DataStatusBadge/DataStatusBadge";
 import { useTabDirection } from "../../hooks/useTabDirection";
@@ -31,7 +31,7 @@ export const Crew = () => {
   // TODO: Test keyboard navigation with Screen Reader
   return (
     <main className={styles["wrapper"]}>
-      <Subtitle prefix="02" title="Meet your crew" />
+      <PageTitle number="02">Meet your crew</PageTitle>
       <article>
         {/* `mode="wait"` lets the current member leave before the next one enters */}
         <AnimatePresence mode="wait" initial={false} custom={motionDirection}>
@@ -75,7 +75,7 @@ export const Crew = () => {
             >
               <p className={styles["rank"]}>{currentCrewMember.role}</p>
 
-              <Heading variant="small" text={currentCrewMember.name} />
+              <SectionTitle size="small">{currentCrewMember.name}</SectionTitle>
 
               <div className={styles["spacer"]} />
 

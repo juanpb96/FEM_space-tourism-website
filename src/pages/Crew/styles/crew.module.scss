@@ -30,10 +30,6 @@ $tablet-only: "screen and (min-width: #{v.$tablet}) and (width < #{v.$desktop})"
   }
 }
 
-.wrapper h2 {
-  @include l.page-title;
-}
-
 .wrapper article {
   display: grid;
   place-items: center;
